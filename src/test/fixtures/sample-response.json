@@ -1,0 +1,42 @@
+{
+    "object": "page",
+    "data": [
+        {
+            "start_time": 1704290400,
+            "end_time": 1704290460,
+            "results": [
+                {
+                    "aggregated_by": {
+                        "model": "gpt-4o-mini"
+                    },
+                    "input_tokens": 1250,
+                    "output_tokens": 450,
+                    "num_model_requests": 5
+                },
+                {
+                    "aggregated_by": {
+                        "model": "gpt-4o"
+                    },
+                    "input_tokens": 3200,
+                    "output_tokens": 1100,
+                    "num_model_requests": 3
+                }
+            ]
+        },
+        {
+            "start_time": 1704290460,
+            "end_time": 1704290520,
+            "results": [
+                {
+                    "aggregated_by": {
+                        "model": "gpt-4o-mini"
+                    },
+                    "input_tokens": 890,
+                    "output_tokens": 320,
+                    "num_model_requests": 4
+                }
+            ]
+        }
+    ],
+    "has_more": false
+}

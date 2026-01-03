@@ -1,0 +1,140 @@
+{
+    "name": "openai-org-usage-meter",
+    "displayName": "OpenAI Org Usage Meter",
+    "description": "Monitor OpenAI organization-level completions usage with real-time metrics",
+    "version": "0.1.0",
+    "publisher": "local",
+    "engines": {
+        "vscode": "^1.75.0",
+        "node": ">=18 <21"
+    },
+    "volta": {
+        "node": "20.18.1",
+        "npm": "10.8.2"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onCommand:openaiOrgUsageMeter.setAdminKey",
+        "onCommand:openaiOrgUsageMeter.testConnection",
+        "onCommand:openaiOrgUsageMeter.refreshNow",
+        "onCommand:openaiOrgUsageMeter.clearStoredKey",
+        "onCommand:openaiOrgUsageMeter.openUsageView",
+        "onView:openaiOrgUsageMeter.usageView"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "openaiOrgUsageMeter.setAdminKey",
+                "title": "OpenAI Meter: Set Admin Key"
+            },
+            {
+                "command": "openaiOrgUsageMeter.testConnection",
+                "title": "OpenAI Meter: Test Connection"
+            },
+            {
+                "command": "openaiOrgUsageMeter.refreshNow",
+                "title": "OpenAI Meter: Refresh Now"
+            },
+            {
+                "command": "openaiOrgUsageMeter.clearStoredKey",
+                "title": "OpenAI Meter: Clear Stored Key"
+            },
+            {
+                "command": "openaiOrgUsageMeter.openUsageView",
+                "title": "OpenAI Meter: Open Usage View"
+            }
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "openaiOrgUsageMeter",
+                    "title": "OpenAI Meter",
+                    "icon": "$(graph)"
+                }
+            ]
+        },
+        "views": {
+            "openaiOrgUsageMeter": [
+                {
+                    "id": "openaiOrgUsageMeter.usageView",
+                    "name": "Usage (Completions)",
+                    "type": "webview"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "OpenAI Org Usage Meter",
+            "properties": {
+                "openaiOrgUsageMeter.refreshIntervalSeconds": {
+                    "type": "number",
+                    "default": 60,
+                    "description": "Refresh interval in seconds for polling usage data",
+                    "minimum": 10
+                },
+                "openaiOrgUsageMeter.defaultWindow": {
+                    "type": "string",
+                    "enum": [
+                        "60m",
+                        "24h",
+                        "7d"
+                    ],
+                    "default": "60m",
+                    "description": "Default time window for usage display"
+                },
+                "openaiOrgUsageMeter.defaultGroupBy": {
+                    "type": "string",
+                    "enum": [
+                        "model",
+                        "project_id",
+                        "api_key_id"
+                    ],
+                    "default": "model",
+                    "description": "Default grouping option for usage breakdown"
+                },
+                "openaiOrgUsageMeter.modelsFilter": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Filter usage by specific models (empty = all models)"
+                },
+                "openaiOrgUsageMeter.orgIdHeader": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional organization ID header value"
+                },
+                "openaiOrgUsageMeter.apiBaseUrl": {
+                    "type": "string",
+                    "default": "https://api.openai.com",
+                    "description": "Base URL for OpenAI API"
+                },
+                "openaiOrgUsageMeter.additionalHeaders": {
+                    "type": "object",
+                    "default": {},
+                    "description": "Additional headers to send with API requests (key-value pairs)"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "package": "vsce package",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.6",
+        "@types/node": "^18.0.0",
+        "@types/vscode": "^1.75.0",
+        "@vscode/test-electron": "^2.3.8",
+        "@vscode/vsce": "^2.22.0",
+        "glob": "^10.3.10",
+        "mocha": "^10.2.0",
+        "typescript": "^5.3.0"
+    }
+}
