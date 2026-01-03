@@ -368,17 +368,15 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
     }
 
     private escapeHtml(text: string): string {
-        const div = { textContent: text } as any;
-        const p = { innerHTML: '' } as any;
-        p.appendChild({ ...div, nodeType: 3 } as any);
-        return text.replace(/[&<>"']/g, (m) => {
-            return {
+        return text.replace(/[&<>"']/g, (char) => {
+            const escapeMap: Record<string, string> = {
                 '&': '&amp;',
                 '<': '&lt;',
                 '>': '&gt;',
                 '"': '&quot;',
                 "'": '&#39;',
-            }[m] || m;
+            };
+            return escapeMap[char] || char;
         });
     }
 }

@@ -132,8 +132,9 @@ async function handleSetAdminKey() {
         startRefreshLoop();
         await refreshUsageData();
     } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
         logger.error('Failed to store API key', error as Error);
-        vscode.window.showErrorMessage('Failed to save API key');
+        vscode.window.showErrorMessage(`Failed to save API key: ${errorMessage}`);
     }
 }
 
